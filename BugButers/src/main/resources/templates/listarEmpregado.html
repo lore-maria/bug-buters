@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Lista de Empregados</title></head>
+<body>
+<h1>Lista de Empregados</h1>
+<table border="1">
+    <tr><th>Nome</th><th>Email</th><th>Cargo</th><th>Salário</th><th>Data Admissão</th><th>Ações</th></tr>
+    <tr th:each="emp : ${empregados}">
+        <td th:text="${emp.nome}"></td>
+        <td th:text="${emp.email}"></td>
+        <td th:text="${emp.cargo}"></td>
+        <td th:text="${emp.salario}"></td>
+        <td th:text="${#dates.format(emp.dataAdmissao, 'dd/MM/yyyy')}"></td>
+        <td>
+            <a th:href="@{'/empregado/edit/' + ${emp.id}}">Editar</a> |
+            <a th:href="@{'/empregado/delete/' + ${emp.id}}" onclick="return confirm('Deseja excluir?')">Excluir</a>
+        </td>
+    </tr>
+</table>
+<a href="/empregado/form">Novo Empregado</a>
+</body>
+</html>
